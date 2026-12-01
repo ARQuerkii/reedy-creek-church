@@ -151,6 +151,46 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // The site's root, relative to this page (pages in ministries/ and about/ load nav.js as ../nav.js)
+  function siteBase() {
+    var navScript = document.querySelector('script[src*="nav.js"]');
+    return navScript ? navScript.getAttribute('src').replace(/nav\.js.*$/, '') : '';
+  }
+
+  // Contact and Plan Your Visit forms: send to Formspree in the background, then go to our own
+  // thank-you page (data-thanks picks its wording). If Formspree can't be reached, post the form
+  // normally instead. Without scripts the form posts directly too.
+  [].forEach.call(document.querySelectorAll('form[action*="formspree.io"]'), function (form) {
+    if (!window.fetch || !window.FormData) return;
+    var button = form.querySelector('button[type="submit"]');
+    var error = document.createElement('p');
+    error.setAttribute('role', 'alert');
+    error.style.cssText = 'font-size:0.85rem;color:#B3261E;margin:0;display:none;';
+    button.insertAdjacentElement('afterend', error);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var buttonHtml = button.innerHTML;
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      error.style.display = 'none';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (res.ok) {
+            location.href = siteBase() + 'thanks.html' + (form.dataset.thanks ? '?form=' + form.dataset.thanks : '');
+            return;
+          }
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            var badEmail = (body.errors || []).some(function (er) { return er.field === 'email'; });
+            error.textContent = badEmail ? 'That email doesn\'t look quite right - can you check it?' : 'Sorry, that didn\'t go through. Please try again.';
+            error.style.display = 'block';
+            button.disabled = false;
+            button.innerHTML = buttonHtml;
+          });
+        })
+        .catch(function () { form.submit(); });
+    });
+  });
+
   // Live stream of the Saturday service. A static site can't ask YouTube whether the channel is live,
   // so this goes by the service time: Saturdays 10:40am - 12:15pm Gold Coast time (UTC+10 all year).
   // Every page gets a "Live now" pop-up; the sermons page shows the player instead.
@@ -202,8 +242,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
     if (live && !livePop && storage('liveClosed') !== '1') {
-      var navScript = document.querySelector('script[src*="nav.js"]');
-      var base = navScript ? navScript.getAttribute('src').replace(/nav\.js.*$/, '') : '';
+      var base = siteBase();
       livePop = document.createElement('div');
       livePop.className = 'live-pop';
       livePop.setAttribute('role', 'status');

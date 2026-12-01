@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Plan Your Visit | Reedy Creek Adventist Church</title>
   <meta name="description" content="Everything you need to know before your first visit to Reedy Creek Adventist Church on the Gold Coast. No surprises - just a warm welcome.">
-  <link rel="canonical" href="https://arquerkii.github.io/reedy-creek-church/visit.html">
+  <link rel="canonical" href="https://reedycreek.church/visit.html">
   <link rel="icon" type="image/png" sizes="32x32" href="branding/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="branding/favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="branding/favicon-96.png">
@@ -16,8 +16,8 @@
   <meta property="og:locale" content="en_AU">
   <meta property="og:title" content="Plan Your Visit | Reedy Creek Adventist Church">
   <meta property="og:description" content="Everything you need to know before your first visit to Reedy Creek Adventist Church on the Gold Coast. No surprises - just a warm welcome.">
-  <meta property="og:url" content="https://arquerkii.github.io/reedy-creek-church/visit.html">
-  <meta property="og:image" content="https://arquerkii.github.io/reedy-creek-church/images/og-image.jpg">
+  <meta property="og:url" content="https://reedycreek.church/visit.html">
+  <meta property="og:image" content="https://reedycreek.church/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Reedy Creek Seventh-day Adventist Church - You're welcome here.">
@@ -686,24 +686,25 @@
       <p style="font-size:1rem;color:#555;line-height:1.8;margin:0;">We're also happy to help with any questions.</p>
     </div>
 
-    <form style="display:flex;flex-direction:column;gap:16px;">
+    <form action="https://formspree.io/f/mdaqywwk" method="POST" data-thanks="visit" style="display:flex;flex-direction:column;gap:16px;">
+      <input type="hidden" name="_subject" value="New visit plan from the Reedy Creek website" />
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
       <div>
-        <label style="display:block;font-size:0.8rem;font-weight:600;color:#333;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Your Name</label>
-        <input type="text" placeholder="First name is fine" style="width:100%;padding:12px 16px;border:1px solid #ddd;font-size:0.9rem;font-family:'Noto Sans',sans-serif;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#FF8200'" onblur="this.style.borderColor='#ddd'" />
+        <label for="v-name" style="display:block;font-size:0.8rem;font-weight:600;color:#333;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Your Name</label>
+        <input id="v-name" name="name" required type="text" placeholder="First name is fine" style="width:100%;padding:12px 16px;border:1px solid #ddd;font-size:0.9rem;font-family:'Noto Sans',sans-serif;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#FF8200'" onblur="this.style.borderColor='#ddd'" />
       </div>
       <div>
-        <label style="display:block;font-size:0.8rem;font-weight:600;color:#333;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Email Address</label>
-        <input type="email" placeholder="you@example.com" style="width:100%;padding:12px 16px;border:1px solid #ddd;font-size:0.9rem;font-family:'Noto Sans',sans-serif;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#FF8200'" onblur="this.style.borderColor='#ddd'" />
+        <label for="v-email" style="display:block;font-size:0.8rem;font-weight:600;color:#333;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Email Address</label>
+        <input id="v-email" name="email" required type="email" placeholder="you@example.com" style="width:100%;padding:12px 16px;border:1px solid #ddd;font-size:0.9rem;font-family:'Noto Sans',sans-serif;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#FF8200'" onblur="this.style.borderColor='#ddd'" />
       </div>
       <div>
-        <label style="display:block;font-size:0.8rem;font-weight:600;color:#333;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Which Saturday are you planning to visit?</label>
-        <input type="date" style="width:100%;padding:12px 16px;border:1px solid #ddd;font-size:0.9rem;font-family:'Noto Sans',sans-serif;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#FF8200'" onblur="this.style.borderColor='#ddd'" />
+        <label for="v-date" style="display:block;font-size:0.8rem;font-weight:600;color:#333;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Which Saturday are you planning to visit?</label>
+        <input id="v-date" name="visit_date" type="date" style="width:100%;padding:12px 16px;border:1px solid #ddd;font-size:0.9rem;font-family:'Noto Sans',sans-serif;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#FF8200'" onblur="this.style.borderColor='#ddd'" />
       </div>
       <div>
-        <label style="display:block;font-size:0.8rem;font-weight:600;color:#333;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Anything you'd like us to know? <span style="color:#aaa;font-weight:400;text-transform:none;">(optional)</span></label>
-        <textarea placeholder="Questions, dietary requirements for lunch, kids' ages - whatever's useful" rows="4" style="width:100%;padding:12px 16px;border:1px solid #ddd;font-size:0.9rem;font-family:'Noto Sans',sans-serif;outline:none;resize:vertical;transition:border-color 0.2s;" onfocus="this.style.borderColor='#FF8200'" onblur="this.style.borderColor='#ddd'"></textarea>
+        <label for="v-notes" style="display:block;font-size:0.8rem;font-weight:600;color:#333;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;">Anything you'd like us to know? <span style="color:#aaa;font-weight:400;text-transform:none;">(optional)</span></label>
+        <textarea id="v-notes" name="message" placeholder="Questions, dietary requirements for lunch, kids' ages - whatever's useful" rows="4" style="width:100%;padding:12px 16px;border:1px solid #ddd;font-size:0.9rem;font-family:'Noto Sans',sans-serif;outline:none;resize:vertical;transition:border-color 0.2s;" onfocus="this.style.borderColor='#FF8200'" onblur="this.style.borderColor='#ddd'"></textarea>
       </div>
-      <!-- ⚠️ NEEDS ACTION: This form needs a backend to send submissions to the pastor. Options: Formspree, Netlify Forms, or a mailto: action as a simple fallback. -->
       <button type="submit" style="background:#FF8200;color:white;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;border:none;cursor:pointer;font-family:'Noto Sans',sans-serif;transition:background 0.2s;" onmouseover="this.style.background='#E67500'" onmouseout="this.style.background='#FF8200'">RESERVE MY SPOT →</button>
       <p style="font-size:0.8rem;color:#aaa;margin:0;line-height:1.6;">Your details won't be shared with anyone.</p>
     </form>
@@ -1021,6 +1022,6 @@
   })();
 </script>
 
-<script src="nav.js?v=5"></script>
+<script src="nav.js?v=6"></script>
 </body>
 </html>
