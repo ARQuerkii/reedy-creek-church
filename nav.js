@@ -160,8 +160,33 @@ document.addEventListener('DOMContentLoaded', function () {
   // Contact and Plan Your Visit forms: send to Formspree in the background, then go to our own
   // thank-you page (data-thanks picks its wording). If Formspree can't be reached, post the form
   // normally instead. Without scripts the form posts directly too.
-  [].forEach.call(document.querySelectorAll('form[action*="formspree.io"]'), function (form) {
+  // Spam checks people never notice: bots fill in the hidden _gotcha field or submit within a couple
+  // of seconds of the page loading - those get the thank-you page but nothing is sent. Links are the
+  // other spam giveaway, so a message with a link is politely sent back to be edited.
+  var MIN_FILL_TIME = 3000;   // ms - a person can't read and fill in the form faster than this
+  // Cloudflare Turnstile: checks visitors in the background and only shows a tick box if it's unsure.
+  // Paste the Site Key from Cloudflare here (the Secret Key goes in Formspree's CAPTCHA settings).
+  // Left empty, Turnstile stays off - so switch it on in Formspree only after this key is live.
+  var TURNSTILE_SITE_KEY = '0x4AAAAAAGeZv8sAImg8O8Nn';
+  var spreeForms = [].slice.call(document.querySelectorAll('form[action*="formspree.io"]'));
+  if (TURNSTILE_SITE_KEY && spreeForms.length) {
+    window.onTurnstileLoad = function () {
+      spreeForms.forEach(function (form) {
+        var box = document.createElement('div');
+        box.className = 'cf-turnstile';
+        form.querySelector('button[type="submit"]').insertAdjacentElement('beforebegin', box);
+        form.turnstileId = window.turnstile.render(box, { sitekey: TURNSTILE_SITE_KEY, appearance: 'interaction-only' });
+      });
+    };
+    var ts = document.createElement('script');
+    ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+    ts.async = true;
+    document.head.appendChild(ts);
+  }
+  spreeForms.forEach(function (form) {
     if (!window.fetch || !window.FormData) return;
+    var openedAt = Date.now();
+    var thanksUrl = siteBase() + 'thanks.html' + (form.dataset.thanks ? '?form=' + form.dataset.thanks : '');
     var button = form.querySelector('button[type="submit"]');
     var error = document.createElement('p');
     error.setAttribute('role', 'alert');
@@ -169,6 +194,24 @@ document.addEventListener('DOMContentLoaded', function () {
     button.insertAdjacentElement('afterend', error);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var trap = form.querySelector('[name="_gotcha"]');
+      if ((trap && trap.value) || Date.now() - openedAt < MIN_FILL_TIME) {
+        location.href = thanksUrl;
+        return;
+      }
+      var text = [].map.call(form.querySelectorAll('textarea, input[type="text"]:not([name="_gotcha"])'), function (f) { return f.value; }).join(' ');
+      text = text.replace(/\S+@\S+/g, '');   // an email address typed into the message is fine
+      if (/https?:\/\/|www\.|\.(com|net|org|ru|xyz|info|biz)\b/i.test(text)) {
+        error.textContent = 'Please take out any web links and try again - it helps us keep spam out.';
+        error.style.display = 'block';
+        return;
+      }
+      var token = form.querySelector('[name="cf-turnstile-response"]');
+      if (TURNSTILE_SITE_KEY && !(token && token.value)) {
+        error.textContent = 'Just a moment - we\'re checking you\'re not a robot. Please try again in a few seconds.';
+        error.style.display = 'block';
+        return;
+      }
       var buttonHtml = button.innerHTML;
       button.disabled = true;
       button.textContent = 'Sending...';
@@ -176,7 +219,7 @@ document.addEventListener('DOMContentLoaded', function () {
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (res) {
           if (res.ok) {
-            location.href = siteBase() + 'thanks.html' + (form.dataset.thanks ? '?form=' + form.dataset.thanks : '');
+            location.href = thanksUrl;
             return;
           }
           return res.json().catch(function () { return {}; }).then(function (body) {
@@ -185,6 +228,7 @@ document.addEventListener('DOMContentLoaded', function () {
             error.style.display = 'block';
             button.disabled = false;
             button.innerHTML = buttonHtml;
+            if (form.turnstileId !== undefined) window.turnstile.reset(form.turnstileId);   // each check works once
           });
         })
         .catch(function () { form.submit(); });
