@@ -1,6 +1,11 @@
 {
-  "updated": "2026-11-28T17:36:18Z",
+  "updated": "2026-12-05T07:54:39Z",
   "sermons": [
+    {
+      "id": "LdXY69bgRS0",
+      "title": "Stand Firm | Pastor Andrew Feaveai",
+      "published": "2026-12-05T01:11:12Z"
+    },
     {
       "id": "zAFG1h7H9HY",
       "title": "Pathfinder & Adventurers Investiture",
@@ -35,11 +40,6 @@
       "id": "BlPT0Vn9EfE",
       "title": "Evidence for Noah’s Flood in Australia | Dr Tas Walker - Creation Ministries International",
       "published": "2026-11-07T13:31:18Z"
-    },
-    {
-      "id": "Jk6xA3smOeE",
-      "title": "John O'Malley | Salvation 101",
-      "published": "2026-10-31T18:15:32Z"
     }
   ]
 }
