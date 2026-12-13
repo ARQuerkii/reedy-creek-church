@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-12T14:51:53Z",
+  "updated": "2026-12-13T05:58:25Z",
   "sermons": [
     {
       "id": "Qff5aZHoe5A",
       "title": "Laodicea | Pr Zeny Vidacak",
-      "published": "2026-12-12T00:55:17Z"
+      "published": "2026-12-12T16:10:59Z"
     },
     {
       "id": "LdXY69bgRS0",
@@ -15,11 +15,6 @@
       "id": "zAFG1h7H9HY",
       "title": "Pathfinder & Adventurers Investiture",
       "published": "2026-11-28T15:05:04Z"
-    },
-    {
-      "id": "Q33aLoIvobA",
-      "title": "Pathfinders & Adventurers - Investiture Sabbath",
-      "published": "2026-11-27T23:53:50Z"
     },
     {
       "id": "aQy19pvNg3k",
@@ -40,6 +35,11 @@
       "id": "BlPT0Vn9EfE",
       "title": "Evidence for Noah’s Flood in Australia | Dr Tas Walker - Creation Ministries International",
       "published": "2026-11-07T13:31:18Z"
+    },
+    {
+      "id": "Jk6xA3smOeE",
+      "title": "John O'Malley | Salvation 101",
+      "published": "2026-10-31T18:15:32Z"
     }
   ]
 }
