@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-13T05:58:25Z",
+  "updated": "2026-12-18T22:04:26Z",
   "sermons": [
+    {
+      "id": "ILToT5qvxhM",
+      "title": "God's Special Plan Just for You - Aussie Pastor | Pr Lloyd Grolimund",
+      "published": "2026-12-18T21:13:22Z"
+    },
+    {
+      "id": "rrDiMFNmSYc",
+      "title": "God's Special Gift to You No One Else Gets - Aussie Pastor | Pr Lloyd Grolimund",
+      "published": "2026-12-18T21:11:51Z"
+    },
+    {
+      "id": "aXZaDw2_tWI",
+      "title": "God Wants Fire - Aussie Pastor | Pr Lloyd Grolimund",
+      "published": "2026-12-18T21:08:51Z"
+    },
     {
       "id": "Qff5aZHoe5A",
       "title": "Laodicea | Pr Zeny Vidacak",
@@ -25,21 +40,6 @@
       "id": "0AVKsjRwHYU",
       "title": "You Are That Man | Melvin Dawson",
       "published": "2026-11-14T16:28:19Z"
-    },
-    {
-      "id": "A9-1UJRf87U",
-      "title": "The Gospel Begins in Genesis | Dr Tas Walker - Creation Ministries International",
-      "published": "2026-11-07T14:59:53Z"
-    },
-    {
-      "id": "BlPT0Vn9EfE",
-      "title": "Evidence for Noah’s Flood in Australia | Dr Tas Walker - Creation Ministries International",
-      "published": "2026-11-07T13:31:18Z"
-    },
-    {
-      "id": "Jk6xA3smOeE",
-      "title": "John O'Malley | Salvation 101",
-      "published": "2026-10-31T18:15:32Z"
     }
   ]
 }
