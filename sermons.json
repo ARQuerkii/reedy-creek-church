@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-19T19:08:11Z",
+  "updated": "2026-12-26T01:14:32Z",
   "sermons": [
+    {
+      "id": "CFCEPyXzJqA",
+      "title": "Church on Fire | Dr. Anthony Espinet",
+      "published": "2026-12-26T00:43:49Z"
+    },
     {
       "id": "ILToT5qvxhM",
       "title": "God's Special Plan Just for You - Aussie Pastor | Pr Lloyd Grolimund",
@@ -35,11 +40,6 @@
       "id": "aQy19pvNg3k",
       "title": "Communion Service | Pr Andrew Feaveai",
       "published": "2026-11-21T14:41:53Z"
-    },
-    {
-      "id": "0AVKsjRwHYU",
-      "title": "You Are That Man | Melvin Dawson",
-      "published": "2026-11-14T16:28:19Z"
     }
   ]
 }
