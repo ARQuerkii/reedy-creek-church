@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-26T21:55:48Z",
+  "updated": "2026-12-31T17:15:45Z",
   "sermons": [
+    {
+      "id": "wHQLdxv572A",
+      "title": "New Year's Eve Thanksgiving Service",
+      "published": "2026-12-31T08:35:11Z"
+    },
     {
       "id": "CFCEPyXzJqA",
       "title": "Church on Fire | Dr. Anthony Espinet",
@@ -35,11 +40,6 @@
       "id": "zAFG1h7H9HY",
       "title": "Pathfinder & Adventurers Investiture",
       "published": "2026-11-28T15:05:04Z"
-    },
-    {
-      "id": "aQy19pvNg3k",
-      "title": "Communion Service | Pr Andrew Feaveai",
-      "published": "2026-11-21T14:41:53Z"
     }
   ]
 }
